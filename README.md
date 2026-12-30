@@ -4,8 +4,8 @@ Resume Analyzer helps job seekers compare a resume with a job description, revie
 
 ## Screenshots
 
-![Sign-in page](frontend/public/screenshots/login.png)
-![Registration page](frontend/public/screenshots/register.png)
+![Sign-in page](resume-analyser/frontend/public/screenshots/login.png)
+![Registration page](resume-analyser/frontend/public/screenshots/register.png)
 
 ## Features
 
@@ -37,7 +37,7 @@ Clone this repository:
 
 ```bash
 git clone https://github.com/Vaishalibhardwaj2005/resume-analyser.git
-cd resume-analyser/resume-analyser
+cd resume-analyser
 ```
 
 ### Backend
@@ -45,8 +45,8 @@ cd resume-analyser/resume-analyser
 Create a PostgreSQL database, then configure the backend:
 
 ```bash
-cd backend
-cp ../.env.example .env
+cd resume-analyser/backend
+cp ../../resume-analyser/.env.example .env
 ```
 
 Set `DATABASE_URL`, `SECRET_KEY`, and the account passwords in `backend/.env`. Generate a unique signing key, for example:
@@ -82,7 +82,7 @@ The script requires `ADMIN_PASSWORD`, `TEST_USER_PASSWORD`, and `DEMO_USER_PASSW
 In another terminal:
 
 ```bash
-cd frontend
+cd resume-analyser/frontend
 npm ci
 npm run dev
 ```
@@ -91,7 +91,7 @@ Open `http://localhost:5173`. The backend allows requests from `FRONTEND_URL` (d
 
 ## Configuration
 
-See [`.env.example`](.env.example) for supported environment variable names. Never commit `.env` or real credentials. `SECRET_KEY` is required: the backend exits during startup if it is missing or blank.
+See [`resume-analyser/.env.example`](resume-analyser/.env.example) for supported environment variable names. Never commit `.env` or real credentials. `SECRET_KEY` is required: the backend exits during startup if it is missing or blank.
 
 ## API
 

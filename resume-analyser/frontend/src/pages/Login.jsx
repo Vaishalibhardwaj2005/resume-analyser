@@ -48,7 +48,7 @@ const Login = () => {
           <div className="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 mx-auto flex items-center justify-center shadow-sm">
             <FileText className="w-6 h-6" />
           </div>
-          <h2 className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="text-3xl font-black text-slate-950 dark:text-white tracking-tight">
             Welcome Back
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
@@ -66,7 +66,7 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1.5">Email Address</label>
+              <label className="block text-sm font-bold text-slate-950 dark:text-white mb-1.5">Email Address</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
                 <input
@@ -84,7 +84,7 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1.5">Password</label>
+              <label className="block text-sm font-bold text-slate-950 dark:text-white mb-1.5">Password</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
                 <input
