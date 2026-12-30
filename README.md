@@ -6,6 +6,9 @@ Resume Analyzer helps job seekers compare a resume with a job description, revie
 
 ![Sign-in page](resume-analyser/frontend/public/screenshots/login.png)
 ![Registration page](resume-analyser/frontend/public/screenshots/register.png)
+![Dashboard with sample resume](resume-analyser/frontend/public/screenshots/dashboard.png)
+
+Old passwords need no command. Just change them wherever you've used them.
 
 ## Features
 
