@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -126,11 +126,6 @@ const Login = () => {
             </p>
           </div>
 
-          {/* Test Admin Credentials hint */}
-          <div className="bg-slate-100 dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 text-center space-y-1 font-medium">
-            <span className="font-bold text-slate-900 dark:text-slate-200">Demo Admin Credentials:</span>
-            <p className="font-mono text-slate-800 dark:text-slate-300">admin@resumeanalyzer.com / Admin@123</p>
-          </div>
         </form>
       </motion.div>
     </div>

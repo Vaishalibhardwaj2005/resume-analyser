@@ -1,65 +1,98 @@
-# Resume Analyzer Pro
+# Resume Analyzer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+Resume Analyzer helps job seekers compare a resume with a job description, review a match score, and get actionable suggestions.
 
-A powerful AI-powered resume analysis application that helps job seekers optimize their resumes for specific job descriptions.
+## Screenshots
 
-## 🚀 Features
+![Sign-in page](frontend/public/screenshots/login.png)
+![Registration page](frontend/public/screenshots/register.png)
 
-### Core Features
-- **Multi-format Support**: Upload resumes in PDF, DOCX, TXT, and image formats (PNG, JPG, JPEG, GIF, BMP) with OCR support
-- **AI-Powered Analysis**: Uses Ollama with Gemma 3B model for intelligent resume evaluation
-- **Job Description Matching**: Compare resumes against job descriptions with detailed analysis
-- **Detailed Scoring**: Get percentage-based match scores with visual charts
-- **Improvement Suggestions**: AI-generated recommendations for resume optimization
-- **Historical Data**: Store and track all resume analyses with timestamps
+## Features
 
-### User Features
-- **User Authentication**: Secure JWT-based authentication with email verification
-- **Role-Based Access**: User and Admin roles with different permissions
-- **Dashboard**: View all resumes and their analysis status
-- **Download Reports**: Export analysis results as PDF
-- **Resume Management**: Upload, view, analyze, and delete resumes
+- Upload resumes in PDF, DOCX, TXT, and common image formats (OCR).
+- Compare resume content with a job description using Ollama.
+- Review match scores, suggestions, and saved analysis history.
+- Use JWT authentication with user and admin roles.
+- Export analysis reports as PDF.
 
-### Admin Features
-- **Admin Dashboard**: Platform-wide statistics and metrics
-- **User Management**: View all users and their details
-- **Platform Analytics**: Visual charts for users, resumes, and analyses
-- **System Monitoring**: Track platform usage and performance
+## Stack
 
-## 🛠️ Tech Stack
+- **Backend:** FastAPI, SQLAlchemy, PostgreSQL, JWT, Pillow, pytesseract
+- **Frontend:** React 19, Vite, Tailwind CSS, React Router, Chart.js
+- **AI:** Ollama (required for resume analysis)
+- **Email:** Resend (required to send registration verification emails)
+
+## Requirements
+
+- Python 3.10+
+- Node.js 20.19+ or 22.12+ (required by the current Vite release)
+- PostgreSQL
+- Tesseract OCR installed on the system to process image uploads
+- Ollama for resume analysis
+- A Resend API key for email verification (or create accounts with `create_users.py`)
+
+## Setup
+
+Clone this repository:
+
+```bash
+git clone https://github.com/Vaishalibhardwaj2005/resume-analyser.git
+cd resume-analyser/resume-analyser
+```
 
 ### Backend
-- **Framework**: FastAPI (Python)
-- **Database**: PostgreSQL with SQLAlchemy ORM
-- **Authentication**: JWT with bcrypt password hashing
-- **AI Integration**: Ollama with Gemma 3B model
-- **File Processing**: PyPDF2, python-docx, pytesseract (OCR)
-- **Email**: Resend API for email verification
+
+Create a PostgreSQL database, then configure the backend:
+
+```bash
+cd backend
+cp ../.env.example .env
+```
+
+Set `DATABASE_URL`, `SECRET_KEY`, and the account passwords in `backend/.env`. Generate a unique signing key, for example:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Install dependencies and run the API:
+
+```bash
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+The API and interactive docs are available at `http://localhost:8000` and `http://localhost:8000/docs`.
+
+To create the configured admin and demo accounts, open another terminal in `backend`, activate the virtual environment, then run:
+
+```bash
+python create_users.py
+```
+
+The script requires `ADMIN_PASSWORD`, `TEST_USER_PASSWORD`, and `DEMO_USER_PASSWORD` in `.env`; choose new values and do not reuse passwords from another service.
 
 ### Frontend
-- **Framework**: React 18 with Hooks
-- **Build Tool**: Vite for fast development
-- **Styling**: Tailwind CSS with custom animations
-- **Charts**: Chart.js for data visualization
-- **Routing**: React Router v6
-- **HTTP Client**: Axios with interceptors
-- **Animations**: Framer Motion for smooth UI transitions
-- **PDF Generation**: jsPDF for report downloads
 
-## 📋 Prerequisites
+In another terminal:
 
-- Python 3.8+
-- Node.js 16+
-- PostgreSQL (or Neon DB account)
-- Ollama with Gemma 3B model installed
-- Resend API key (for email verification)
-
-## 🔧 Installation
-
-### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/resume-analyzer-pro.git
-cd resume-analyzer-pro
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The backend allows requests from `FRONTEND_URL` (default: `http://localhost:5173`); set it to the exact origin where the frontend is hosted.
+
+## Configuration
+
+See [`.env.example`](.env.example) for supported environment variable names. Never commit `.env` or real credentials. `SECRET_KEY` is required: the backend exits during startup if it is missing or blank.
+
+## API
+
+The API provides registration, email verification, login, resume upload and analysis, and admin endpoints. Open `/docs` on the running backend for the complete endpoint schema.

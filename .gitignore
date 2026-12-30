@@ -1,0 +1,6 @@
+uploads/
+.env
+node_modules/
+__pycache__/
+*.db
+dist/

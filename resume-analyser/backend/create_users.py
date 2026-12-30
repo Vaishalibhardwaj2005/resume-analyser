@@ -4,22 +4,25 @@ Run this script once to set up initial users
 """
 
 import os
-import sys
 import uuid
 from datetime import datetime
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from passlib.context import CryptContext
 from dotenv import load_dotenv
 
-# Load environment variables
 load_dotenv()
 
-# Import models and database setup from main_sqlite
-from main_sqlite import User, Base, engine, get_password_hash, SessionLocal
+ACCOUNT_PASSWORDS = {
+    "admin": os.getenv("ADMIN_PASSWORD"),
+    "test": os.getenv("TEST_USER_PASSWORD"),
+    "demo": os.getenv("DEMO_USER_PASSWORD"),
+}
+missing_passwords = [name for name, password in ACCOUNT_PASSWORDS.items() if not password]
+if missing_passwords:
+    raise RuntimeError(
+        f"Set the following variables in backend/.env before running this script: "
+        f"{', '.join(f'{name.upper()}_PASSWORD' for name in missing_passwords)}"
+    )
 
-# Password hashing (using the same as main_sqlite)
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+from main import Base, SessionLocal, User, engine, get_password_hash
 
 def create_user(email, name, password, role="user", auto_verify=True):
     """
@@ -60,7 +63,6 @@ def create_user(email, name, password, role="user", auto_verify=True):
         
         print(f"✅ {role.capitalize()} user created successfully!")
         print(f"   Email: {email}")
-        print(f"   Password: {password}")
         print(f"   Role: {role}")
         print(f"   Verified: {auto_verify}")
         print("-" * 40)
@@ -123,18 +125,6 @@ def main():
     print("=" * 60)
     print()
     
-    # Check if database exists
-    import os
-    if not os.path.exists('resume.db'):
-        print("⚠️  Database file 'resume.db' not found!")
-        print("   It will be created when you first run the app.")
-        print("   Make sure to run 'python main_sqlite.py' first.")
-        print()
-        response = input("Continue anyway? (y/n): ")
-        if response.lower() != 'y':
-            print("Exiting...")
-            return
-    
     # Create tables if they don't exist
     try:
         Base.metadata.create_all(bind=engine)
@@ -148,11 +138,10 @@ def main():
     print("-" * 60)
     print()
     
-    # Create Admin User
     admin_created = create_user(
         email="admin@resumeanalyzer.com",
         name="Admin User",
-        password="Admin@123",
+        password=ACCOUNT_PASSWORDS["admin"],
         role="admin",
         auto_verify=True
     )
@@ -161,7 +150,7 @@ def main():
     test_created = create_user(
         email="test@resumeanalyzer.com",
         name="Test User",
-        password="Test@123",
+        password=ACCOUNT_PASSWORDS["test"],
         role="user",
         auto_verify=True
     )
@@ -170,39 +159,25 @@ def main():
     extra_created = create_user(
         email="demo@resumeanalyzer.com",
         name="Demo User",
-        password="Demo@123",
+        password=ACCOUNT_PASSWORDS["demo"],
         role="user",
         auto_verify=True
     )
     
     # Show all users
     list_all_users()
+
+    if not all((admin_created, test_created, extra_created)):
+        raise RuntimeError("One or more accounts could not be created; see the errors above.")
     
     print("\n" + "=" * 60)
     print("✅ Setup Complete!")
     print("=" * 60)
-    print("\n📋 Login Credentials:")
-    print("   ┌──────────────────────────────┬─────────────────┬──────────┐")
-    print("   │ Email                        │ Password        │ Role     │")
-    print("   ├──────────────────────────────┼─────────────────┼──────────┤")
-    print("   │ admin@resumeanalyzer.com     │ Admin@123       │ Admin    │")
-    print("   │ test@resumeanalyzer.com      │ Test@123        │ User     │")
-    print("   │ demo@resumeanalyzer.com      │ Demo@123        │ User     │")
-    print("   └──────────────────────────────┴─────────────────┴──────────┘")
+    print("\nAccount emails: admin@resumeanalyzer.com, test@resumeanalyzer.com, demo@resumeanalyzer.com")
     print()
     print("🌐 Access the app at: http://localhost:5173")
     print("📚 API Docs at: http://localhost:8000/docs")
     print()
 
 if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        print("\n\n⚠️  Script interrupted by user.")
-    except Exception as e:
-        print(f"\n❌ Unexpected error: {str(e)}")
-        import traceback
-        traceback.print_exc()
-    finally:
-        print("\nPress any key to exit...")
-        input()
+    main()
